@@ -96,9 +96,10 @@ export async function generateMetadata({
       .trim();
   const slugOrId = post.slug || post.id;
   const canonical = cleanCanonicalUrl(post.custom_canonical_url) || `${SITE_URL}/blog/${slugOrId}`;
+  const hasDoctorName = /sumedh\s+magar/i.test(post.title);
 
   return {
-    title: post.title,
+    title: hasDoctorName ? { absolute: post.title } : post.title,
     description,
     alternates: { canonical },
     openGraph: {
